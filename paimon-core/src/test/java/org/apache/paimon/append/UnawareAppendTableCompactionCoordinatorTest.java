@@ -86,7 +86,7 @@ public class UnawareAppendTableCompactionCoordinatorTest {
         List<DataFileMeta> files = generateNewFiles(1, 0);
         compactionCoordinator.notifyNewFiles(partition, files);
 
-        for (int i = 0; i < UnawareAppendTableCompactionCoordinator.REMOVE_AGE; i++) {
+        for (int i = 0; i < PartitionCompactCoordinator.REMOVE_AGE; i++) {
             assertThat(compactionCoordinator.compactPlan().size()).isEqualTo(0);
             assertThat(compactionCoordinator.partitionCompactCoordinators.size()).isEqualTo(1);
         }
@@ -101,7 +101,7 @@ public class UnawareAppendTableCompactionCoordinatorTest {
         List<DataFileMeta> files = generateNewFiles(2, 0);
         compactionCoordinator.notifyNewFiles(partition, files);
 
-        for (int i = 0; i < UnawareAppendTableCompactionCoordinator.COMPACT_AGE; i++) {
+        for (int i = 0; i < PartitionCompactCoordinator.COMPACT_AGE; i++) {
             assertThat(compactionCoordinator.compactPlan().size()).isEqualTo(0);
             assertThat(compactionCoordinator.partitionCompactCoordinators.size()).isEqualTo(1);
         }
@@ -119,7 +119,7 @@ public class UnawareAppendTableCompactionCoordinatorTest {
         List<DataFileMeta> files = generateNewFiles(1, 0);
         compactionCoordinator.notifyNewFiles(partition, files);
 
-        for (int i = 0; i < UnawareAppendTableCompactionCoordinator.REMOVE_AGE; i++) {
+        for (int i = 0; i < PartitionCompactCoordinator.REMOVE_AGE; i++) {
             compactionCoordinator.compactPlan();
             assertThat(compactionCoordinator.partitionCompactCoordinators.size()).isEqualTo(1);
             assertThat(compactionCoordinator.partitionCompactCoordinators.get(partition).age)
